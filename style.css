@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Winky Rough", sans-serif;
+
+
+}
+body {
+  background: #5a784b;
+}
+
+.border-container { 
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  width: 100% ;
+  height: 100vh ;
+  margin-top: -250px;
+  position: absolute;
+  z-index: 3;
+
+
+  
+ }
+
+.border-container img { 
+max-width: 100vw;
+  max-height: 100vh;
+   justify-content: center;
+  align-items: center;
+  position: absolute; 
+  z-index: 3;
+}
+
+
+.wrapper {
+    margin-top: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+.wrapper li {
+  height: 330px;
+  width: 330px;
+  list-style: none;
+  border-radius: 5px;
+  padding: 15px 20px 20px;
+  background: #ffefb5;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  margin-top: 10px;
+
+}
+
+.notes-container {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(auto-fill, 330px);
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    margin-top: 400px;
+    background-color: #cfa671 ;
+    padding: 15px;
+    padding-bottom: 20px;
+    border: 21px ridge #e8c699;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25),inset 0 0 8px rgba(0, 0, 0, 0.20);
+    z-index: 1;
+
+
+}
+
+
+.add-box,
+.icon,
+.bottom-content,
+.popup,
+header,
+.settings .menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.add-box {
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 330px;
+  height: 330px;
+
+
+  
+}
+.add-box .icon {
+  height: 78px;
+  width: 78px;
+  color: #fcf6dd;
+  font-size: 40px;
+  border-radius: 50%;
+  justify-content: center;
+  /*border: 2px dashed #626CD6;*/
+  background-color:#b1c795;
+}
+
+.add-box p {
+  color: #576b3d;
+  font-weight: 500;
+  margin-top: 20px;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 330px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  
+
+}
+
+.note::after {
+
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    background: #f7dd9c;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    transition: all 0.3s ease;
+}
+.note:hover::after {
+    width: 40px;
+    height: 40px;
+}
+
+
+.note {
+  position: relative;
+  padding: 1.5rem;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 150px;
+  width: 30px;
+  height: 30px;
+  background: #9fb87f ;
+  border: 2px solid #7a9457;
+  border-radius: 50%;
+}
+
+
+
+.note .details {
+  max-height: 165px;
+  overflow-y: auto;
+}
+.note .details::-webkit-scrollbar,
+.popup textarea::-webkit-scrollbar {
+  width: 0;
+}
+.note .details:hover::-webkit-scrollbar,
+.popup textarea:hover::-webkit-scrollbar {
+  width: 5px;
+}
+.note .details:hover::-webkit-scrollbar-track,
+.popup textarea:hover::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 25px;
+}
+.note .details:hover::-webkit-scrollbar-thumb,
+.popup textarea:hover::-webkit-scrollbar-thumb {
+  background: #e6e6e6;
+  border-radius: 25px;
+}
+.note p {
+  font-size: 32px;
+  font-weight: 500;
+  color: #755833;
+
+}
+.note span {
+  display: block;
+  color: #576b3d;
+  font-size: 22px;
+  margin-top: 5px;
+
+}
+.note .bottom-content {
+  padding-top: 8px;
+  border-top: 2px dotted #cfa671;
+}
+.bottom-content span {
+  color: #576b3d;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+.bottom-content .settings {
+  position: relative;
+}
+.bottom-content .settings i {
+  color: #576b3d;
+  cursor: pointer;
+  font-size: 16px;
+}
+.settings .menu {
+  z-index: 1;
+  bottom: 0;
+  right: -5px;
+  padding: 5px 0;
+  background: #ffefb5;
+  position: absolute;
+  border-radius: 4px;
+  transform: scale(0);
+  transform-origin: bottom right;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+.settings.show .menu {
+  transform: scale(1);
+
+}
+.settings .menu li {
+  max-height: 25px;
+  max-width: 100px;
+  font-size: 16px;
+  margin-bottom: 2px;
+  padding: 17px 15px;
+  cursor: pointer;
+  box-shadow: none;
+  border-radius: 0;
+  justify-content: flex-start;
+}
+.menu li:last-child {
+  margin-bottom: 0;
+}
+.menu li:hover {
+  background: #f5f5f5;
+}
+.menu li i {
+  padding-right: 8px;
+}
+
+.popup-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+.popup-box .popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+  transform: translate(-50%, -50%) scale(0.95);
+}
+.popup-box,
+.popup {
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+.popup-box.show,
+.popup-box.show .popup {
+  opacity: 1;
+  pointer-events: auto;
+}
+.popup-box.show .popup {
+  transform: translate(-50%, -50%) scale(1);
+}
+.popup .content {
+  border-radius: 5px;
+  background: #ffefb5;
+  width: calc(100% - 15px);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  height: 400px;
+  
+}
+
+.content header p {
+  font-size: 20px;
+  font-weight: 500;
+}
+.content header i {
+  color: #9fb87f;
+  cursor: pointer;
+  font-size: 26px;
+  right: 6px;
+  position: relative;
+}
+.content form {
+  margin: 15px 25px 35px;
+}
+.content form .row {
+  margin-bottom: 20px;
+}
+form .row label {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 6px;
+}
+form :where(input, textarea) {
+  height: 50px;
+  width: 100%;
+  outline: none;
+  font-size: 17px;
+  padding: 0 15px;
+  border-radius: 8px;
+  background-color:#ffefb5 ;
+  border: 5px solid #f7dd9c;
+}
+form :where(input, textarea):focus {
+}
+
+form .row textarea {
+  height: 150px;
+  resize: none;
+  padding: 8px 15px;
+}
+form button {
+  width: 100%;
+  height: 50px;
+  color: #fcf6dd;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  border-radius: 8px;
+  background: #b1c795;
+  
+}
+@media (max-width: 660px) {
+  .notes-container {
+        grid-template-columns: 100%;
+    }
+
+    .wrapper {
+        margin: 15px;
+    }
+  }
+  .popup-box .popup {
+    max-width: calc(100% - 15px);
+  }
+  .bottom-content .settings i {
+    font-size: 17px;
+  }
+}
